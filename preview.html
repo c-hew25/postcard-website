@@ -1,70 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Preview | Digital Postcard</title>
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-<main class="preview-page">
-  <div class="postcard" id="postcard">
-    <div class="postcard-inner" id="postcardInner">
-
-      <div class="postcard-face postcard-front">
-        <div class="photo-placeholder" id="photoPlaceholder">Photo goes here</div>
-        <img id="photoDisplay" class="photo-preview hidden" alt="Postcard photo">
-      </div>
-
-      <div class="postcard-face postcard-back">
-        <div class="postcard-lines">
-          <p class="preview-message" id="previewMessage"></p>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="postcard-divider"></div>
-        <div class="postcard-address">
-          <div class="stamp-box" id="previewStampBox">
-            <img id="previewStamp" class="preview-stamp hidden" alt="Selected stamp">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preview | Digital Postcard</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="preview-page">
+      <div class="postcard" id="postcard">
+        <div class="postcard-inner" id="postcardInner">
+          <div class="postcard-face postcard-front">
+            <div class="photo-placeholder" id="photoPlaceholder">
+              Photo goes here
+            </div>
+            <img
+              id="photoDisplay"
+              class="photo-preview hidden"
+              alt="Postcard photo"
+            />
           </div>
-          <p class="addr-line">To: <span class="addr-name" id="previewTo"></span></p>
-          <p class="addr-line">From: <span class="addr-name" id="previewFrom"></span></p>
+
+          <div class="postcard-face postcard-back">
+            <div class="postcard-lines">
+              <p class="preview-message" id="previewMessage"></p>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="postcard-divider"></div>
+            <div class="postcard-address">
+              <div class="stamp-box" id="previewStampBox">
+                <img
+                  id="previewStamp"
+                  class="preview-stamp hidden"
+                  alt="Selected stamp"
+                />
+              </div>
+              <p class="addr-line">
+                To: <span class="addr-name" id="previewTo"></span>
+              </p>
+              <p class="addr-line">
+                From: <span class="addr-name" id="previewFrom"></span>
+              </p>
+            </div>
+            <div class="sticker-layer" id="stickerLayer"></div>
+          </div>
         </div>
-        <div class="sticker-layer" id="stickerLayer"></div>
       </div>
 
-    </div>
-  </div>
+      <p class="flip-hint">
+        <svg
+          class="flip-icon"
+          viewBox="0 0 512 512"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M256 96l60 60-60 60"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="32"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M296 152c-140 0-260 50-260 130s160 110 220 110 240-30 240-115"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="32"
+            stroke-linecap="round"
+          />
+        </svg>
+        tap the card to flip
+      </p>
 
-  <p class="flip-hint">
-    <svg class="flip-icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-      <path d="M256 96l60 60-60 60" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M296 152c-140 0-260 50-260 130s160 110 220 110 240-30 240-115" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round"/>
-    </svg>
-    tap the card to flip
-  </p>
+      <div class="nav-buttons preview-buttons" id="previewButtons">
+        <button class="btn-secondary" id="editBtn">Edit</button>
+        <button class="btn-primary" id="shareBtn">Share</button>
+      </div>
 
-  <div class="nav-buttons preview-buttons" id="previewButtons">
-    <button class="btn-secondary" id="editBtn">Edit</button>
-    <button class="btn-primary" id="shareBtn">Share</button>
-  </div>
+      <div class="share-section hidden" id="shareSection">
+        <p class="section-label">Share this postcard</p>
+        <div class="share-link-row">
+          <input
+            type="text"
+            id="shareLinkInput"
+            class="share-link-input"
+            readonly
+          />
+          <button class="btn-primary" id="copyLinkBtn">Copy</button>
+        </div>
+      </div>
+    </main>
 
-  <div class="share-section hidden" id="shareSection">
-    <p class="section-label">Share this postcard</p>
-    <div class="share-link-row">
-      <input type="text" id="shareLinkInput" class="share-link-input" readonly>
-      <button class="btn-primary" id="copyLinkBtn">Copy</button>
-    </div>
-  </div>
-</main>
-
-<script src="js/preview.js"></script>
-</body>
+    <script src="js/preview.js"></script>
+  </body>
 </html>

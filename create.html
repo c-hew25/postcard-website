@@ -1,107 +1,166 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Upload a Photo | Digital Postcard</title>
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-<main class="upload-page">
-  <div class="upload-page-inner" id="uploadPageInner">
-  <div class="upload-left">
-    <h1 class="page-title">Upload your own photo</h1>
-  </div>
-
-  <div class="upload-right">
-    <div class="upload-box" id="uploadBox">
-  <input type="file" id="photoInput" accept="image/*" class="hidden">
-
-  <svg class="upload-icon" id="uploadIcon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M12 3v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    <path d="M7 8l5-5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>
-  <p class="upload-text" id="uploadText">Click to upload a photo</p>
-
-  <img id="photoPreview" class="photo-preview hidden" alt="Uploaded photo preview">
-</div>
-
-    <div class="nav-buttons">
-      <button class="btn-secondary" id="backBtn">Back</button>
-      <button class="btn-primary" id="nextBtn">Next</button>
-    </div>
-  </div>
-  </div>
-
-  <!-- Editor section: hidden for now, will be shown after Upload's "Next" in a later step -->
-  <div class="editor-page hidden" id="editorPage">
-    <div class="editor-left">
-      <h1 class="page-title editor-title">Design your postcard</h1>
-
-      <label class="field-label" for="toInput">To:</label>
-      <input type="text" id="toInput" class="text-input" maxlength="25">
-      <span class="char-count" id="toCount">0/25</span>
-
-      <label class="field-label" for="fromInput">From:</label>
-      <input type="text" id="fromInput" class="text-input" maxlength="25">
-      <span class="char-count" id="fromCount">0/25</span>
-
-      <label class="field-label" for="msgInput">Write your msg</label>
-      <textarea id="msgInput" class="msg-input" maxlength="220"></textarea>
-      <span class="char-count" id="msgCount">0/220</span>
-
-      <p class="section-label">Pick your stamp:</p>
-      <div class="stamp-options">
-        <button class="stamp-option" data-stamp="1"><img src="images/stamps/stamp1.png" alt="Stamp 1"></button>
-        <button class="stamp-option" data-stamp="2"><img src="images/stamps/stamp2.png" alt="Stamp 2"></button>
-        <button class="stamp-option" data-stamp="3"><img src="images/stamps/stamp3.png" alt="Stamp 3"></button>
-      </div>
-
-      <p class="section-label">Design your postcard:</p>
-      <div class="sticker-options">
-        <button class="sticker-option" data-sticker="1"><img src="images/stickers/sticker1.png" alt="Sticker 1"></button>
-        <button class="sticker-option" data-sticker="2"><img src="images/stickers/sticker2.png" alt="Sticker 2"></button>
-        <button class="sticker-option" data-sticker="3"><img src="images/stickers/sticker3.png" alt="Sticker 3"></button>
-        <button class="sticker-option" data-sticker="4"><img src="images/stickers/sticker4.png" alt="Sticker 4"></button>
-        <button class="sticker-option" data-sticker="5"><img src="images/stickers/sticker5.png" alt="Sticker 5"></button>
-        <button class="sticker-option" data-sticker="6"><img src="images/stickers/sticker6.png" alt="Sticker 6"></button>
-        <button class="sticker-option" data-sticker="7"><img src="images/stickers/sticker7.png" alt="Sticker 7"></button>
-        <button class="sticker-option" data-sticker="8"><img src="images/stickers/sticker8.png" alt="Sticker 8"></button>
-      </div>
-
-    </div>
-
-    <div class="editor-right">
-      <div class="postcard-face postcard-back editor-preview">
-        <div class="postcard-lines">
-          <p class="preview-message" id="previewMessage"></p>
-          <span></span><span></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span><span></span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upload a Photo | Digital Postcard</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="upload-page">
+      <div class="upload-page-inner" id="uploadPageInner">
+        <div class="upload-left">
+          <h1 class="page-title">Upload your own photo</h1>
         </div>
-        <div class="postcard-divider"></div>
-        <div class="postcard-address">
-          <div class="stamp-box" id="previewStampBox">
-            <img id="previewStamp" class="preview-stamp hidden" alt="Selected stamp">
+
+        <div class="upload-right">
+          <div class="upload-box" id="uploadBox">
+            <input
+              type="file"
+              id="photoInput"
+              accept="image/*"
+              class="hidden"
+            />
+
+            <svg
+              class="upload-icon"
+              id="uploadIcon"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12 3v12"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M7 8l5-5 5 5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <p class="upload-text" id="uploadText">Click to upload a photo</p>
+
+            <img
+              id="photoPreview"
+              class="photo-preview hidden"
+              alt="Uploaded photo preview"
+            />
           </div>
-          <p class="addr-line">To: <span class="addr-name" id="previewTo">name</span></p>
-          <p class="addr-line">From: <span class="addr-name" id="previewFrom">name</span></p>
+
+          <div class="nav-buttons">
+            <button class="btn-secondary" id="backBtn">Back</button>
+            <button class="btn-primary" id="nextBtn">Next</button>
+          </div>
         </div>
-        <div class="sticker-layer" id="stickerLayer"></div>
-        <!-- TODO (Phase 3): placed stickers here will become draggable,
-             resizable, and rotatable using the Moveable library -->
       </div>
 
-      <div class="nav-buttons">
-        <button class="btn-secondary" id="editorBackBtn">Back</button>
-        <button class="btn-primary" id="previewBtn">Preview</button>
-      </div>
-    </div>
-  </div>
-</main>
+      <!-- Editor section: hidden for now, will be shown after Upload's "Next" in a later step -->
+      <div class="editor-page hidden" id="editorPage">
+        <div class="editor-left">
+          <h1 class="page-title editor-title">Design your postcard</h1>
 
-<script src="https://cdn.jsdelivr.net/npm/moveable@0.53.0/dist/moveable.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="js/create.js"></script>
-</body>
+          <label class="field-label" for="toInput">To:</label>
+          <input type="text" id="toInput" class="text-input" maxlength="25" />
+          <span class="char-count" id="toCount">0/25</span>
+
+          <label class="field-label" for="fromInput">From:</label>
+          <input type="text" id="fromInput" class="text-input" maxlength="25" />
+          <span class="char-count" id="fromCount">0/25</span>
+
+          <label class="field-label" for="msgInput">Write your msg</label>
+          <textarea id="msgInput" class="msg-input" maxlength="220"></textarea>
+          <span class="char-count" id="msgCount">0/220</span>
+
+          <p class="section-label">Pick your stamp:</p>
+          <div class="stamp-options">
+            <button class="stamp-option" data-stamp="1">
+              <img src="images/stamps/stamp1.png" alt="Stamp 1" />
+            </button>
+            <button class="stamp-option" data-stamp="2">
+              <img src="images/stamps/stamp2.png" alt="Stamp 2" />
+            </button>
+            <button class="stamp-option" data-stamp="3">
+              <img src="images/stamps/stamp3.png" alt="Stamp 3" />
+            </button>
+          </div>
+
+          <p class="section-label">Design your postcard:</p>
+          <div class="sticker-options">
+            <button class="sticker-option" data-sticker="1">
+              <img src="images/stickers/sticker1.png" alt="Sticker 1" />
+            </button>
+            <button class="sticker-option" data-sticker="2">
+              <img src="images/stickers/sticker2.png" alt="Sticker 2" />
+            </button>
+            <button class="sticker-option" data-sticker="3">
+              <img src="images/stickers/sticker3.png" alt="Sticker 3" />
+            </button>
+            <button class="sticker-option" data-sticker="4">
+              <img src="images/stickers/sticker4.png" alt="Sticker 4" />
+            </button>
+            <button class="sticker-option" data-sticker="5">
+              <img src="images/stickers/sticker5.png" alt="Sticker 5" />
+            </button>
+            <button class="sticker-option" data-sticker="6">
+              <img src="images/stickers/sticker6.png" alt="Sticker 6" />
+            </button>
+            <button class="sticker-option" data-sticker="7">
+              <img src="images/stickers/sticker7.png" alt="Sticker 7" />
+            </button>
+            <button class="sticker-option" data-sticker="8">
+              <img src="images/stickers/sticker8.png" alt="Sticker 8" />
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-right">
+          <div class="postcard-face postcard-back editor-preview">
+            <div class="postcard-lines">
+              <p class="preview-message" id="previewMessage"></p>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="postcard-divider"></div>
+            <div class="postcard-address">
+              <div class="stamp-box" id="previewStampBox">
+                <img
+                  id="previewStamp"
+                  class="preview-stamp hidden"
+                  alt="Selected stamp"
+                />
+              </div>
+              <p class="addr-line">
+                To: <span class="addr-name" id="previewTo">name</span>
+              </p>
+              <p class="addr-line">
+                From: <span class="addr-name" id="previewFrom">name</span>
+              </p>
+            </div>
+            <div class="sticker-layer" id="stickerLayer"></div>
+          </div>
+
+          <div class="nav-buttons">
+            <button class="btn-secondary" id="editorBackBtn">Back</button>
+            <button class="btn-primary" id="previewBtn">Preview</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/moveable@0.53.0/dist/moveable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="js/create.js"></script>
+  </body>
 </html>

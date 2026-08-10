@@ -72,7 +72,9 @@ if (postcardData) {
     });
   }
 } else {
-  console.warn("No postcard data found — user may have navigated here directly.");
+  console.warn(
+    "No postcard data found — user may have navigated here directly.",
+  );
 }
 
 // "Edit" button navigates back to the editor

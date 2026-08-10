@@ -1,41 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Digital postcard</title>
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-<main class="landing">
-  <h1 class="site-title">Digital Postcard</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital postcard</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="landing">
+      <h1 class="site-title">Digital Postcard</h1>
 
-  <div class="envelope-wrap">
-    <img src="images/envelope.png" alt="Envelope" class="envelope-img" />
+      <div class="envelope-wrap">
+        <img src="images/envelope.png" alt="Envelope" class="envelope-img" />
 
-    <div class="postcard-preview">
-      <div class="postcard-lines">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
+        <div class="postcard-preview">
+          <div class="postcard-lines">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="postcard-divider"></div>
+          <div class="postcard-address">
+            <div class="stamp-box"></div>
+            <p class="addr-line">To:</p>
+            <p class="addr-line">From:</p>
+          </div>
+        </div>
       </div>
-      <div class="postcard-divider"></div>
-      <div class="postcard-address">
-        <div class="stamp-box"></div>
-        <p class="addr-line">To:</p>
-        <p class="addr-line">From:</p>
-      </div>
-    </div>
-  </div>
 
-  <button class="btn-primary" id="createBtn">Create a Postcard</button>
-</main>
+      <button class="btn-primary" id="createBtn">Create a Postcard</button>
+    </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="js/create.js"></script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="js/create.js"></script>
+  </body>
 </html>

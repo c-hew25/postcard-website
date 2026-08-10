@@ -1,70 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Postcard For You | Digital Postcard</title>
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-<main class="preview-page">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Postcard For You | Digital Postcard</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="preview-page">
+      <h1 class="page-title view-title">This postcard is for you! ❤︎</h1>
 
-  <h1 class="page-title view-title">This postcard is for you! ❤︎</h1>
-
-  <div id="loadingState">
-    <p>Loading your postcard...</p>
-  </div>
-
-  <div id="errorState" class="hidden">
-    <p>Sorry, we couldn't find this postcard. The link may be incorrect or the postcard may have been removed.</p>
-  </div>
-
-  <div class="postcard hidden" id="postcard">
-    <div class="postcard-inner" id="postcardInner">
-
-      <div class="postcard-face postcard-front">
-        <div class="photo-placeholder" id="photoPlaceholder">Photo goes here</div>
-        <img id="photoDisplay" class="photo-preview hidden" alt="Postcard photo">
+      <div id="loadingState">
+        <p>Loading your postcard...</p>
       </div>
 
-      <div class="postcard-face postcard-back">
-        <div class="postcard-lines">
-          <p class="preview-message" id="previewMessage"></p>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="postcard-divider"></div>
-        <div class="postcard-address">
-          <div class="stamp-box" id="previewStampBox">
-            <img id="previewStamp" class="preview-stamp hidden" alt="Selected stamp">
+      <div id="errorState" class="hidden">
+        <p>
+          Sorry, we couldn't find this postcard. The link may be incorrect or
+          the postcard may have been removed.
+        </p>
+      </div>
+
+      <div class="postcard hidden" id="postcard">
+        <div class="postcard-inner" id="postcardInner">
+          <div class="postcard-face postcard-front">
+            <div class="photo-placeholder" id="photoPlaceholder">
+              Photo goes here
+            </div>
+            <img
+              id="photoDisplay"
+              class="photo-preview hidden"
+              alt="Postcard photo"
+            />
           </div>
-          <p class="addr-line">To: <span class="addr-name" id="previewTo"></span></p>
-          <p class="addr-line">From: <span class="addr-name" id="previewFrom"></span></p>
+
+          <div class="postcard-face postcard-back">
+            <div class="postcard-lines">
+              <p class="preview-message" id="previewMessage"></p>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="postcard-divider"></div>
+            <div class="postcard-address">
+              <div class="stamp-box" id="previewStampBox">
+                <img
+                  id="previewStamp"
+                  class="preview-stamp hidden"
+                  alt="Selected stamp"
+                />
+              </div>
+              <p class="addr-line">
+                To: <span class="addr-name" id="previewTo"></span>
+              </p>
+              <p class="addr-line">
+                From: <span class="addr-name" id="previewFrom"></span>
+              </p>
+            </div>
+            <div class="sticker-layer" id="stickerLayer"></div>
+          </div>
         </div>
-        <div class="sticker-layer" id="stickerLayer"></div>
       </div>
 
-    </div>
-  </div>
+      <p class="flip-hint hidden" id="flipHint">
+        <svg
+          class="flip-icon"
+          viewBox="0 0 512 512"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M256 96l60 60-60 60"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="32"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M296 152c-140 0-260 50-260 130s160 110 220 110 240-30 240-115"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="32"
+            stroke-linecap="round"
+          />
+        </svg>
+        tap the card to flip
+      </p>
+    </main>
 
-  <p class="flip-hint hidden" id="flipHint">
-    <svg class="flip-icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-      <path d="M256 96l60 60-60 60" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M296 152c-140 0-260 50-260 130s160 110 220 110 240-30 240-115" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round"/>
-    </svg>
-    tap the card to flip
-  </p>
-
-</main>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="js/view.js"></script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="js/view.js"></script>
+  </body>
 </html>

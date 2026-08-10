@@ -1,12 +1,18 @@
 // ---- Supabase setup ----
 const SUPABASE_URL = "https://xdglavfcavfgyaglbyug.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhkZ2xhdmZjYXZmZ3lhZ2xieXVnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyOTAyMzMsImV4cCI6MjEwMTg2NjIzM30.5N80-PnaO8eAV3-ooayuh-epjlnflGOyn6dH14VjkxA";
+const SUPABASE_ANON_KEY =
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhkZ2xhdmZjYXZmZ3lhZ2xieXVnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyOTAyMzMsImV4cCI6MjEwMTg2NjIzM30.5N80-PnaO8eAV3-ooayuh-epjlnflGOyn6dH14VjkxA";
 
 let supabaseClient = null;
 if (window.supabase) {
-  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY,
+  );
 } else {
-  console.error("Supabase library failed to load. Check the CDN script tag in your HTML.");
+  console.error(
+    "Supabase library failed to load. Check the CDN script tag in your HTML.",
+  );
 }
 
 // ---- Get the postcard id from the URL ----

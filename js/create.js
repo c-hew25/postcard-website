@@ -1,12 +1,18 @@
 // ---- Supabase setup ----
 const SUPABASE_URL = "https://xdglavfcavfgyaglbyug.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhkZ2xhdmZjYXZmZ3lhZ2xieXVnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyOTAyMzMsImV4cCI6MjEwMTg2NjIzM30.5N80-PnaO8eAV3-ooayuh-epjlnflGOyn6dH14VjkxA";
+const SUPABASE_ANON_KEY =
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhkZ2xhdmZjYXZmZ3lhZ2xieXVnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyOTAyMzMsImV4cCI6MjEwMTg2NjIzM30.5N80-PnaO8eAV3-ooayuh-epjlnflGOyn6dH14VjkxA";
 
 let supabaseClient = null;
 if (window.supabase) {
-  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY,
+  );
 } else {
-  console.error("Supabase library failed to load. Check the CDN script tag in your HTML.");
+  console.error(
+    "Supabase library failed to load. Check the CDN script tag in your HTML.",
+  );
 }
 
 // Landing page: navigate to upload page
@@ -41,8 +47,7 @@ function savePostcardData(data) {
 
 // If the user already has a photo saved (meaning they've completed the
 // upload step before, e.g. they clicked "Edit" from the preview page),
-// skip straight to the editor section instead of showing the upload
-// step again
+// skip straight to the editor section instead of showing the upload step again
 const existingDataCheck = getPostcardData();
 if (existingDataCheck.photo) {
   showEditorSection();
@@ -59,8 +64,7 @@ const nextBtn = document.getElementById("nextBtn");
 // ---- Section switching helpers ----
 // These two functions are the single source of truth for which section
 // (upload vs editor) is visible on create.html. Everything that needs
-// to switch sections (Next, Back, and the "resume where I left off"
-// check) calls one of these instead of manually toggling classes.
+// to switch sections (Next, Back, and the "resume where I left off" check) calls one of these instead of manually toggling classes.
 function showEditorSection() {
   const editorPageEl = document.getElementById("editorPage");
   const uploadPageInnerEl = document.getElementById("uploadPageInner");
@@ -82,14 +86,13 @@ if (uploadBox && photoInput) {
     photoInput.click();
   });
 
- // When the user picks a file, show an instant local preview, then
+  // When the user picks a file, show an instant local preview, then
   // upload it to Supabase Storage in the background
   photoInput.addEventListener("change", () => {
     const file = photoInput.files[0];
     if (!file) return;
 
-    // Show an instant preview using the local file (fast, no waiting
-    // on the network) — this is just for display, not what gets saved
+    // Show an instant preview using the local file (fast, no waiting on the network) — this is just for display, not what gets saved
     const reader = new FileReader();
     reader.onload = (e) => {
       photoPreview.src = e.target.result;
@@ -243,7 +246,9 @@ if (stampOptions.length > 0) {
   function applyStampSelection(stampNumber) {
     // Clear "selected" styling from all stamp buttons, then mark the right one
     stampOptions.forEach((opt) => opt.classList.remove("selected"));
-    const chosenOption = document.querySelector(`.stamp-option[data-stamp="${stampNumber}"]`);
+    const chosenOption = document.querySelector(
+      `.stamp-option[data-stamp="${stampNumber}"]`,
+    );
     if (chosenOption) chosenOption.classList.add("selected");
 
     // Show the chosen stamp image in the postcard preview, and hide the dashed placeholder border since a real stamp is now showing
@@ -293,8 +298,7 @@ if (stickerOptions.length > 0 && stickerLayer) {
   let selectedStickerEl = null;
 
   function renderSticker(sticker) {
-    // Wrap the sticker image and its delete button together so they
-    // move as one unit when dragged/resized/rotated
+    // Wrap the sticker image and its delete button together so they move as one unit when dragged/resized/rotated
     const wrapper = document.createElement("div");
     wrapper.className = "sticker-wrapper";
     wrapper.style.left = `${sticker.x}%`;
@@ -312,14 +316,14 @@ if (stickerOptions.length > 0 && stickerLayer) {
     img.className = "placed-sticker";
 
     const deleteBtn = document.createElement("button");
-      deleteBtn.className = "sticker-delete hidden";
-      deleteBtn.textContent = "\u00d7"; // × character
-      deleteBtn.setAttribute("aria-label", "Delete sticker");
+    deleteBtn.className = "sticker-delete hidden";
+    deleteBtn.textContent = "\u00d7"; // × character
+    deleteBtn.setAttribute("aria-label", "Delete sticker");
 
-      deleteBtn.addEventListener("click", (event) => {
-        event.stopPropagation();
-        deleteSticker(wrapper);
-      });
+    deleteBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      deleteSticker(wrapper);
+    });
 
     wrapper.appendChild(img);
     wrapper.appendChild(deleteBtn);
@@ -334,7 +338,7 @@ if (stickerOptions.length > 0 && stickerLayer) {
 
   let stickerMoveable = null;
 
- function selectSticker(img) {
+  function selectSticker(img) {
     // If this sticker is already the selected one, do nothing
     if (selectedStickerEl === img) {
       return;
@@ -353,8 +357,7 @@ if (stickerOptions.length > 0 && stickerLayer) {
 
     // Convert this sticker's position from % to px ONLY the first time
     // it's ever selected — once converted, it stays in px permanently
-    // (re-converting an already-px value as if it were % would send
-    // the sticker flying off-screen)
+    // (re-converting an already-px value as if it were % would send the sticker flying off-screen)
     if (img.dataset.positioned !== "px") {
       const layerRect = stickerLayer.getBoundingClientRect();
       const currentLeftPercent = parseFloat(img.style.left);
@@ -446,9 +449,7 @@ if (stickerOptions.length > 0 && stickerLayer) {
   function deleteSticker(wrapper) {
     const stickerId = wrapper.dataset.stickerId;
 
-    // If this sticker is currently selected, clean up its Moveable
-    // instance first so we don't leave a dangling reference to a
-    // removed element
+    // If this sticker is currently selected, clean up its Moveable instance first so we don't leave a dangling reference to a removed element
     if (selectedStickerEl === wrapper) {
       selectedStickerEl = null;
       if (stickerMoveable) {
@@ -463,15 +464,15 @@ if (stickerOptions.length > 0 && stickerLayer) {
     // Remove it from saved data
     const data = getPostcardData();
     if (data.stickers) {
-      data.stickers = data.stickers.filter((s) => String(s.id) !== String(stickerId));
+      data.stickers = data.stickers.filter(
+        (s) => String(s.id) !== String(stickerId),
+      );
       savePostcardData(data);
     }
   }
 
   function saveStickerPosition(img) {
-    // Convert the sticker's current px position/size back to % before
-    // saving, so everything stays in the right relative spot if the
-    // postcard is displayed at a different size later
+    // Convert the sticker's current px position/size back to % before saving, so everything stays in the right relative spot if the postcard is displayed at a different size later
     const layerRect = stickerLayer.getBoundingClientRect();
     const leftPx = parseFloat(img.style.left);
     const topPx = parseFloat(img.style.top);
@@ -486,7 +487,9 @@ if (stickerOptions.length > 0 && stickerLayer) {
 
     const data = getPostcardData();
     const stickerId = img.dataset.stickerId;
-    const stickerRecord = data.stickers.find((s) => String(s.id) === String(stickerId));
+    const stickerRecord = data.stickers.find(
+      (s) => String(s.id) === String(stickerId),
+    );
     if (stickerRecord) {
       stickerRecord.x = xPercent;
       stickerRecord.y = yPercent;
@@ -531,7 +534,9 @@ if (previewBtn) {
 
     if (error) {
       console.error("Failed to save postcard:", error);
-      alert("Sorry, something went wrong saving your postcard. Please try again.");
+      alert(
+        "Sorry, something went wrong saving your postcard. Please try again.",
+      );
       return;
     }
 
